@@ -1,7 +1,8 @@
 import React, { useState } from "react";
+import "./App.css";
 
 const TILE_SIZE = 40;
-const ROWS = 10;
+const ROWS = 15;
 const COLS = 10;
 
 function getHexPoints(size) {
@@ -172,116 +173,156 @@ export default function App() {
   const height = ROWS * TILE_SIZE * 1.55;
 
   return (
-    <div>
-      <h2>Hex Tile Pattern Editor</h2>
+    <div className="app-shell">
+      <header className="hero-panel">
+        <div>
+          <p className="eyebrow">Hex Tile Pattern Editor</p>
 
-      <div
-        style={{
-          display: "flex",
-          gap: "20px",
-        }}
-      >
-
-        <div style={{ minWidth: "450px" }}>
-
-          <h3>Corner circles</h3>
-          {cornerRadii.map((r, i) => (
-            <div key={`corner-slider-${i}`}>
-              Corner {i + 1} radius: {r}
-
-              <input
-                type="range"
-                min="0"
-                max="50"
-                value={r}
-                onChange={(e) => updateCornerRadius(i, e.target.value)}
-              />
-
-              <input
-                type="number"
-                value={r}
-                onChange={(e) => updateCornerRadius(i, e.target.value)}
-                style={{ width: 70, marginLeft: 8 }}
-              />
-            </div>
-          ))}
-
-          <h3>Edge circles radius</h3>
-          {edgeRadii.map((r, i) => (
-            <div key={`edge-radius-${i}`}>
-              Edge {i + 1} radius: {r}
-
-              <input
-                type="range"
-                min="0"
-                max="50"
-                value={r}
-                onChange={(e) => updateEdgeRadius(i, e.target.value)}
-              />
-
-              <input
-                type="number"
-                value={r}
-                onChange={(e) => updateEdgeRadius(i, e.target.value)}
-                style={{ width: 70, marginLeft: 8 }}
-              />
-            </div>
-          ))}
-
-          <h3>Edge circle offset</h3>
-          {edgeOffsets.map((v, i) => (
-            <div key={`edge-offset-${i}`}>
-              Edge {i + 1} offset: {v}
-
-              <input
-                type="range"
-                min="-40"
-                max="40"
-                value={v}
-                onChange={(e) => updateEdgeOffset(i, e.target.value)}
-              />
-
-              <input
-                type="number"
-                value={v}
-                onChange={(e) => updateEdgeOffset(i, e.target.value)}
-                style={{ width: 70, marginLeft: 8 }}
-              />
-            </div>
-          ))}
-          <button onClick={randomizeRotations}>
-            Randomize Rotations
-          </button>
         </div>
-        <div style={{paddingTop: 60}}>
-          <svg width={width} height={height}>
-            {tiles.map((tile) => {
-              const row = Math.floor(tile.id / COLS);
-              const col = tile.id % COLS;
 
-              const x = row * TILE_SIZE * Math.sqrt(3) +
-                (col % 2 === 1 ? (TILE_SIZE * Math.sqrt(3)) / 2 : 0) +
-                TILE_SIZE;
-              const y = col * TILE_SIZE * 1.5 + TILE_SIZE;
-
-
-              return (
-                <HexTile
-                  key={tile.id}
-                  x={x}
-                  y={y}
-                  size={TILE_SIZE}
-                  rotation={tile.rotation}
-                  cornerRadii={cornerRadii}
-                  edgeRadii={edgeRadii}
-                  onClick={() => rotateTile(tile.id)}
-                  edgeOffsets={edgeOffsets}
-                />
-              );
-            })}
-          </svg>
+        <div className="hero-stats">
+          <div>
+            <span>Grid</span>
+            <strong>{ROWS} × {COLS}</strong>
+          </div>
+          <div>
+            <span>Tile size</span>
+            <strong>{TILE_SIZE}px</strong>
+          </div>
+          <div>
+            <span>Tiles</span>
+            <strong>{tiles.length}</strong>
+          </div>
         </div>
-      </div>
+      </header>
+
+      <main className="editor-grid">
+        <section className="panel controls-panel">
+          <div className="panel-header">
+            <h2>Controls</h2>
+            <p>Adjust the shape parameters below and watch the preview update instantly.</p>
+          </div>
+
+          <div className="control-block">
+            <h3>Corner circles</h3>
+            {cornerRadii.map((r, i) => (
+              <label key={`corner-slider-${i}`} className="control-row">
+                <span>Corner {i + 1}</span>
+                <div className="range-group">
+                  <input
+                    className="slider"
+                    type="range"
+                    min="0"
+                    max="60"
+                    value={r}
+                    onChange={(e) => updateCornerRadius(i, e.target.value)}
+                  />
+                  <input
+                    className="number-input"
+                    type="number"
+                    min="0"
+                    max="60"
+                    value={r}
+                    onChange={(e) => updateCornerRadius(i, e.target.value)}
+                  />
+                </div>
+              </label>
+            ))}
+          </div>
+
+          <div className="control-block">
+            <h3>Edge radius</h3>
+            {edgeRadii.map((r, i) => (
+              <label key={`edge-radius-${i}`} className="control-row">
+                <span>Edge {i + 1}</span>
+                <div className="range-group">
+                  <input
+                    className="slider"
+                    type="range"
+                    min="0"
+                    max="60"
+                    value={r}
+                    onChange={(e) => updateEdgeRadius(i, e.target.value)}
+                  />
+                  <input
+                    className="number-input"
+                    type="number"
+                    min="0"
+                    max="60"
+                    value={r}
+                    onChange={(e) => updateEdgeRadius(i, e.target.value)}
+                  />
+                </div>
+              </label>
+            ))}
+          </div>
+
+          <div className="control-block">
+            <h3>Edge offset</h3>
+            {edgeOffsets.map((v, i) => (
+              <label key={`edge-offset-${i}`} className="control-row">
+                <span>Edge {i + 1}</span>
+                <div className="range-group">
+                  <input
+                    className="slider"
+                    type="range"
+                    min="-40"
+                    max="40"
+                    value={v}
+                    onChange={(e) => updateEdgeOffset(i, e.target.value)}
+                  />
+                  <input
+                    className="number-input"
+                    type="number"
+                    min="-40"
+                    max="40"
+                    value={v}
+                    onChange={(e) => updateEdgeOffset(i, e.target.value)}
+                  />
+                </div>
+              </label>
+            ))}
+          </div>
+
+        </section>
+
+        <section className="panel canvas-panel">
+          <div className="panel-header preview-header">
+            <div>
+              <h2>Live preview</h2>
+              <p>Click tiles or change sliders to build complex patterns in real time.</p>
+            </div>
+            <button className="action-button preview-button" onClick={randomizeRotations}>
+              Randomize rotations
+            </button>
+          </div>
+
+          <div className="canvas-wrap">
+            <svg viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="xMidYMid meet" className="tile-canvas">
+              {tiles.map((tile) => {
+                const row = Math.floor(tile.id / COLS);
+                const col = tile.id % COLS;
+                const x = col * TILE_SIZE * Math.sqrt(3) + (row % 2 === 1 ? (TILE_SIZE * Math.sqrt(3)) / 2 : 0) + TILE_SIZE;
+                const y = row * TILE_SIZE * 1.5 + TILE_SIZE;
+
+                return (
+                  <HexTile
+                    key={tile.id}
+                    x={x}
+                    y={y}
+                    size={TILE_SIZE}
+                    rotation={tile.rotation}
+                    cornerRadii={cornerRadii}
+                    edgeRadii={edgeRadii}
+                    edgeOffsets={edgeOffsets}
+                    onClick={() => rotateTile(tile.id)}
+                  />
+                );
+              })}
+            </svg>
+          </div>
+        </section>
+      </main>
     </div>
   );
 }
